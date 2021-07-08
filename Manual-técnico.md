@@ -8,7 +8,7 @@ Se ha entrenado un modelo localmente utilizando la librería Tensorflow, especí
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.1 [Acerca de Tensorflow Lite](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#11-acerca-de-tensorflow-lite)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.2 [Aprendizaje _en perimetro_](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#12-aprendizaje-en-perimetro)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.2.1 [Ventajas de aprendizaje _en perimetro_](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#121-ventajas-de-aprendizaje-en-perimetro)  
-2. [Dependencias y requisitos](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#dependencias-y-requisitos)  
+2. [Dependencias y requisitos](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#2-dependencias-y-requisitos)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.1 [Requisitos de Hardware](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#21-requisitos-de-hardware)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.2 [Requisitos de Sofware](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#22-requisitos-de-software)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.3 [Librerias de python](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#23-librerias-de-python)  
