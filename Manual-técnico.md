@@ -1,16 +1,26 @@
+# Find Doggie - Manual técnico
 Para el presente proyecto de Machine Learning con la subrama _**clasificador estadística de imagenes**_, que se diferencia a la categoría de **detección de objetos** ya que el _**clasificador de imagenes**_, asigna un porcentaje dentro de una categoría específica, como en nuestro caso, razas de perros; Mientras que la **detección de objetos** solo trata de identificar en el sentido general el objeto, por ejemplo, diferencia si es un perro o un gato.  
 Se ha entrenado un modelo localmente utilizando la librería Tensorflow, específicamente TensorFlow Lite
 
 # Indice
 1. [Teoría](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#indice)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.0 Clasificación de imágenes  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.1 Acerca de Tensorflow Lite   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.2 Aprendizaje _en perimetro_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.2.1 Ventajas de aprendizaje _en perimetro_
-2. Dependencias y requisitos
-3. Implementación
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.0 [Clasificación de imágenes](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#10-clasificaci%C3%B3n-de-imagenes)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.1 [Acerca de Tensorflow Lite](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#11-acerca-de-tensorflow-lite)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.2 [Aprendizaje _en perimetro_](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#12-aprendizaje-en-perimetro)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.2.1 [Ventajas de aprendizaje _en perimetro_](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#121-ventajas-de-aprendizaje-en-perimetro)  
+2. [Dependencias y requisitos](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#dependencias-y-requisitos)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.1 [Requisitos de Hardware](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#21-requisitos-de-hardware)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.2 [Requisitos de Sofware](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#22-requisitos-de-software)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.3 [Librerias de python](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#23-librerias-de-python)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.4 [Dependencias en el archivo _.py_](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#24-dependencias-en-el-archivo-py)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.5 [Dependencias en proyecto Android](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#25-dependencias-en-proyecto-android)  
+3. [Implementación](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#implementaci%C3%B3n)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.1 [Creación del modelo en python](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#31-creaci%C3%B3n-del-modelo-en-python)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.2 [Utilización del modelo en aplicación móvil](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#32-utilizaci%C3%B3n-del-modelo-en-aplicaci%C3%B3n-m%C3%B3vil)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.2.1 [Inicializar el modelo](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#321-inicializar-el-modelo)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.2.2 [Función *analyze*](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#322-funcion-analyze)  
 
-## Teoría  
+## 1. Teoría  
 ### 1.0 Clasificación de imagenes  
 La clasificación de imágenes es un problema de aprendizaje supervisado: define un conjunto de clases objetivo (objetos para identificarlos en imágenes) y entrena un modelo para reconocer esas clases mediante fotos de ejemplo etiquetadas. Los primeros modelos con visión computarizada alimentaban el modelo con datos de píxeles sin procesar. Sin embargo, como se muestra en la Figura 2, los datos de píxeles sin procesar por sí solos no proporcionan una representación lo suficientemente estable como para abarcar las innumerables variaciones de un objeto cuando se lo captura en una imagen. La posición del objeto, el fondo detrás de este, la luz ambiente, y el ángulo y el foco de la cámara pueden producir fluctuaciones en los datos de píxeles sin procesar; estas diferencias son lo suficientemente significativas como para no poder corregirse calculando promedios ponderados de los valores RGB de los píxeles.  
 
@@ -33,7 +43,7 @@ TensorFlow Lite se diseñó para facilitar el aprendizaje automático en disposi
 ### 1.3 Limitaciones de Tensorflow Lite
 Se espera que TensorFlow Lite incluya inferencia de alto rendimiento en dispositivos para cualquier modelo de TensorFlow. Sin embargo, actualmente, el intérprete de TensorFlow Lite es compatible con un subconjunto limitado de operadores de TensorFlow que se optimizaron para usarse en dispositivos. Esto significa que algunos modelos requieren pasos adicionales para trabajar con TensorFlow Lite.
 
-## Dependencias y requisitos
+## 2. Dependencias y requisitos
 ### 2.1 Requisitos de Hardware
 Para entrenar un modelo de TensorFlow así como también TensorFlow lite, se necesita el uso de poder computacional más alla del que nos puede ofrecer un CPU, se necesita de una unidad de procesamiento gráfico o GPU abreviado. Afortunadamente en el equipo se tiene dos tarjetas de video NVIDIA® 1660 Super y RTX 3070 que trabajaron en paralelo para producir el modelo después de unas cuantas horas
 Actualmente se admiten los siguientes dispositivos habilitados para GPU:
@@ -85,7 +95,7 @@ implementation 'org.tensorflow:tensorflow-lite-gpu:2.3.0'
 implementation 'org.tensorflow:tensorflow-lite-metadata:0.1.0-rc1'
 ```
 O una versión superior en su defecto
-## Implementación
+## 3. Implementación
 ### 3.1 Creación del modelo en python  
 Primeramente debe existir una carpeta llamada "Images" que contenga dentro mas carpetas de razas de perros y cada una de estas carpetas debe contener varias imagenes .jpg.
 Lo recomendable para entrenar el modelo es aproximadamente 150 imágenes o más por **cada raza**
