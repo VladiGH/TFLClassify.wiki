@@ -1,4 +1,5 @@
 Bienvenido/a a la wiki de Find Doggie 🐶!
+<br>
 **_Find doggie_** es una aplicación que su objetivo es que pueda ser utilizada por los encargados de refugios de perros para poder llevar un control de estos, con información referente a su historial médico, perfil y otras características propias de cada uno.
 
 ## Contenidos
