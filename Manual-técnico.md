@@ -65,7 +65,26 @@ from tflite_model_maker.config import QuantizationConfig
 from tflite_model_maker.image_classifier import DataLoader
 import matplotlib.pyplot as plt
 ```
-
+### 2.5 Dependencias en proyecto Android
+En la aplicación mobil se importaran las siguientes librerias
+```kotlin
+import org.tensorflow.lite.examples.classification.activities.RazaActivity
+import org.tensorflow.lite.examples.classification.ml.DogoModel
+import org.tensorflow.lite.examples.classification.ui.RecognitionAdapter
+import org.tensorflow.lite.examples.classification.util.YuvToRgbConverter
+import org.tensorflow.lite.examples.classification.viewmodel.Recognition
+import org.tensorflow.lite.examples.classification.viewmodel.RecognitionListViewModel
+import org.tensorflow.lite.gpu.CompatibilityList
+import org.tensorflow.lite.support.image.TensorImage
+import org.tensorflow.lite.support.model.Model
+```
+Y en el graddle de la aplicación del proyecto se deben importar
+```gradle
+implementation 'org.tensorflow:tensorflow-lite-support:0.1.0-rc1'
+implementation 'org.tensorflow:tensorflow-lite-gpu:2.3.0'
+implementation 'org.tensorflow:tensorflow-lite-metadata:0.1.0-rc1'
+```
+O una versión superior en su defecto
 ## Implementación
 ### 3.1 Creación del modelo en python  
 Primeramente debe existir una carpeta llamada "Images" que contenga dentro mas carpetas de razas de perros y cada una de estas carpetas debe contener varias imagenes .jpg.
@@ -88,3 +107,51 @@ Después de un lapso de tiempo considerable, tenemos como resultado en el folder
 
 ### 3.2 Utilización del modelo en aplicación móvil
 El resultado del archivo que se obtuvo en python, se copiará dentro de una carpeta del proyecto de la aplicación de Android, dentro de la carpeta `main` del proyecto 
+### 3.2.1 Inicializar el modelo  
+Se inicializa el modelo por medio de instanciarlo en un objeto 
+```kotlin
+ private val dogoModel: DogoModel by lazy {
+            val compatList = CompatibilityList()
+
+            val options = if (compatList.isDelegateSupportedOnThisDevice) {
+                Log.d(TAG, "This device is GPU Compatible ")
+                Model.Options.Builder().setDevice(Model.Device.GPU).build()
+            } else {
+                Log.d(TAG, "This device is GPU Incompatible ")
+                Model.Options.Builder().setNumThreads(4).build()
+            }
+            DogoModel.newInstance(ctx, options)
+}
+```
+### 3.2.2 Funcion *Analyze*
+Se crea una funcion que se le delega la funcion de analizar una imagen, recibe como parametro la imagen, la cual en nuestro proyecto viene de la camara del dispositivo en tiempo real
+```kotlin
+override fun analyze(imageProxy: ImageProxy) {
+
+            val items = mutableListOf<Recognition>()
+            //1
+            val tfImage = TensorImage.fromBitmap(toBitmap(imageProxy))
+            //2
+            val outputs = dogoModel.process(tfImage)
+                .probabilityAsCategoryList.apply {
+                    sortByDescending { it.score }
+                }.take(3)
+            //3
+            for (output in outputs) {
+                if (output.score > 0.5) {
+                    val intent = Intent(ctx, RazaActivity::class.java)
+                    intent.putExtra("raza", output.label)
+                    intent.putExtra("score", output.score)
+                    ctx.startActivity(intent)
+                }
+                items.add(Recognition(output.label, output.score))
+            }
+
+            listener(items.toList())
+            imageProxy.close()
+}
+```
+1. Se *parsea* la imagen de la camara, al tipo de dato de imagen de *TensorFlow*
+2. Se procesa la imagen con nuestro modelo, se ordena por orden descendiente la probabilidad de cada raza, y se filtran los primeros 3 para 
+ mostrarlos en pantalla 
+3. Si una raza llegase a obtener más del 50% de confiabilidad, se concluirá que esa raza es la del perro en cuestión y se iniciará la actividad *RazaActivity* con la raza detectada
