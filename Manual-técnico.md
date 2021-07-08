@@ -1,14 +1,25 @@
-Para el presente proyecto de Machine Learning con la subrama clasificador de estadística, se ha entrenado un modelo localmente utilizando la librería Tensorflow, específicamente TensorFlow Lite
+Para el presente proyecto de Machine Learning con la subrama _**clasificador estadística de imagenes**_, que se diferencia a la categoría de **detección de objetos** ya que el _**clasificador de imagenes**_, asigna un porcentaje dentro de una categoría específica, como en nuestro caso, razas de perros; Mientras que la **detección de objetos** solo trata de identificar en el sentido general el objeto, por ejemplo, diferencia si es un perro o un gato.  
+Se ha entrenado un modelo localmente utilizando la librería Tensorflow, específicamente TensorFlow Lite
 
 # Indice
 1. [Teoría](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#indice)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.0 Clasificación de imágenes  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.1 Acerca de Tensorflow Lite   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.2 Aprendizaje _en perimetro_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.2.1 Ventajas de aprendizaje _en perimetro_
-2. Dependencias
+2. Dependencias y requisitos
 3. Implementación
 
 ## Teoría  
+### 1.0 Clasificación de imagenes  
+La clasificación de imágenes es un problema de aprendizaje supervisado: define un conjunto de clases objetivo (objetos para identificarlos en imágenes) y entrena un modelo para reconocer esas clases mediante fotos de ejemplo etiquetadas. Los primeros modelos con visión computarizada alimentaban el modelo con datos de píxeles sin procesar. Sin embargo, como se muestra en la Figura 2, los datos de píxeles sin procesar por sí solos no proporcionan una representación lo suficientemente estable como para abarcar las innumerables variaciones de un objeto cuando se lo captura en una imagen. La posición del objeto, el fondo detrás de este, la luz ambiente, y el ángulo y el foco de la cámara pueden producir fluctuaciones en los datos de píxeles sin procesar; estas diferencias son lo suficientemente significativas como para no poder corregirse calculando promedios ponderados de los valores RGB de los píxeles.  
+
+![Gatos supervisados](https://developers.google.com/machine-learning/practica/image-classification/images/cat_variation.png?hl=es-419)
+A la izquierda: Los gatos pueden capturarse en una foto en diversas poses, con diferentes escenarios y condiciones de luz. A la derecha: El promedio de los datos de los píxeles para calcular esta variación no produce información significativa.
+
+Para modelar objetos de una manera más flexible, la visión computarizada clásica agregó nuevos atributos a partir de los datos de píxeles, como histogramas de color, texturas y formas. Lo negativo de este enfoque era que programar la función resultaba muy engorroso, dado que había que retocar muchas entradas. Para un clasificador de gatos, perros o cualquier otro animal o entidad, ¿qué colores eran los más relevantes? ¿Qué tan flexibles debían ser las definiciones de las formas? Como los atributos debían ajustarse con tanta precisión, crear modelos complejos era todo un desafío y los resultados no tenían la exactitud necesaria.
+
+
 ### 1.1 Acerca de TensorFlow Lite
 TensorFlow Lite es un conjunto de herramientas para ayudar a los desarrolladores a ejecutar modelos de TensorFlow en dispositivos incorporados, móviles o de IoT. Permite la inferencia de aprendizaje automático en dispositivos con una latencia baja y un tamaño de objeto binario pequeño.
 ### 1.2 Aprendizaje _en perimetro_
@@ -18,4 +29,11 @@ TensorFlow Lite se diseñó para facilitar el aprendizaje automático en disposi
 * Privacidad: no es necesario que los datos salgan del dispositivo.
 * Conectividad: no se requiere una conexión a Internet.
 * Consumo de energía: las conexiones de red requieren mucha energía.
+### 1.3 Limitaciones de Tensorflow Lite
+Se espera que TensorFlow Lite incluya inferencia de alto rendimiento en dispositivos para cualquier modelo de TensorFlow. Sin embargo, actualmente, el intérprete de TensorFlow Lite es compatible con un subconjunto limitado de operadores de TensorFlow que se optimizaron para usarse en dispositivos. Esto significa que algunos modelos requieren pasos adicionales para trabajar con TensorFlow Lite.
 
+## Dependencias y requisitos
+### 2.1 Requisitos de Hardware
+Para entrenar un modelo de TensorFlow así como también TensorFlow lite, se necesita el uso de poder computacional más alla del que nos puede ofrecer un CPU, se necesita de una unidad de procesamiento gráfico o GPU abreviado. Afortunadamente en el equipo se tiene dos tarjetas de video NVIDIA® 1660 Super y RTX 3070 que trabajaron en paralelo para producir el modelo después de unas cuantas horas
+Actualmente se admiten los siguientes dispositivos habilitados para GPU:
+Tarjeta GPU NVIDIA® con arquitecturas CUDA® 3.5, 5.0, 6.0, 7.0, 7.5, 8.0 y versiones posteriores. [Lista Gpus compatibles](https://developer.nvidia.com/cuda-gpus)
