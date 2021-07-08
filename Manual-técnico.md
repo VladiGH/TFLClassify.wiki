@@ -117,6 +117,7 @@ Después de un lapso de tiempo considerable, tenemos como resultado en el folder
 
 ### 3.2 Utilización del modelo en aplicación móvil
 El resultado del archivo que se obtuvo en python, se copiará dentro de una carpeta del proyecto de la aplicación de Android, dentro de la carpeta `main` del proyecto 
+Además es importante decir que se trabajó el proyecto en Kotlin con la versión `1.3.72`, con la versión del `SDK de android 30` y bajo la `maquina virtual de java 1.8`
 ### 3.2.1 Inicializar el modelo  
 Se inicializa el modelo por medio de instanciarlo en un objeto 
 ```kotlin
