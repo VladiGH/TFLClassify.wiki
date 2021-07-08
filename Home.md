@@ -3,5 +3,5 @@ Bienvenido/a a la wiki de Find Doggie 🐶!
 
 ## Contenidos
 1. Manual Técnico
-2. Manual de Usuario
+2. [Manual de Usuario](https://github.com/VladiGH/TFLClassify/wiki/Manual-de-Usuario)
 
