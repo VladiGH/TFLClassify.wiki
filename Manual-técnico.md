@@ -14,7 +14,7 @@ Se ha entrenado un modelo localmente utilizando la librería Tensorflow, especí
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.3 [Librerias de python](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#23-librerias-de-python)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.4 [Dependencias en el archivo _.py_](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#24-dependencias-en-el-archivo-py)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.5 [Dependencias en proyecto Android](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#25-dependencias-en-proyecto-android)  
-3. [Implementación](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#implementaci%C3%B3n)  
+3. [Implementación](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#3-implementaci%C3%B3n)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.1 [Creación del modelo en python](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#31-creaci%C3%B3n-del-modelo-en-python)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.2 [Utilización del modelo en aplicación móvil](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#32-utilizaci%C3%B3n-del-modelo-en-aplicaci%C3%B3n-m%C3%B3vil)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.2.1 [Inicializar el modelo](https://github.com/VladiGH/TFLClassify/wiki/Manual-t%C3%A9cnico#321-inicializar-el-modelo)  
