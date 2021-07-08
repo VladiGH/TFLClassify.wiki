@@ -14,8 +14,9 @@ Se ha entrenado un modelo localmente utilizando la librería Tensorflow, especí
 ### 1.0 Clasificación de imagenes  
 La clasificación de imágenes es un problema de aprendizaje supervisado: define un conjunto de clases objetivo (objetos para identificarlos en imágenes) y entrena un modelo para reconocer esas clases mediante fotos de ejemplo etiquetadas. Los primeros modelos con visión computarizada alimentaban el modelo con datos de píxeles sin procesar. Sin embargo, como se muestra en la Figura 2, los datos de píxeles sin procesar por sí solos no proporcionan una representación lo suficientemente estable como para abarcar las innumerables variaciones de un objeto cuando se lo captura en una imagen. La posición del objeto, el fondo detrás de este, la luz ambiente, y el ángulo y el foco de la cámara pueden producir fluctuaciones en los datos de píxeles sin procesar; estas diferencias son lo suficientemente significativas como para no poder corregirse calculando promedios ponderados de los valores RGB de los píxeles.  
 
-![Gatos supervisados](https://developers.google.com/machine-learning/practica/image-classification/images/cat_variation.png?hl=es-419)
-A la izquierda: Los gatos pueden capturarse en una foto en diversas poses, con diferentes escenarios y condiciones de luz. A la derecha: El promedio de los datos de los píxeles para calcular esta variación no produce información significativa.
+![Gatos supervisados](https://developers.google.com/machine-learning/practica/image-classification/images/cat_variation.png?hl=es-419)  
+**A la izquierda:** Los gatos pueden capturarse en una foto en diversas poses, con diferentes escenarios y condiciones de luz.  
+**A la derecha:** El promedio de los datos de los píxeles para calcular esta variación no produce información significativa.
 
 Para modelar objetos de una manera más flexible, la visión computarizada clásica agregó nuevos atributos a partir de los datos de píxeles, como histogramas de color, texturas y formas. Lo negativo de este enfoque era que programar la función resultaba muy engorroso, dado que había que retocar muchas entradas. Para un clasificador de gatos, perros o cualquier otro animal o entidad, ¿qué colores eran los más relevantes? ¿Qué tan flexibles debían ser las definiciones de las formas? Como los atributos debían ajustarse con tanta precisión, crear modelos complejos era todo un desafío y los resultados no tenían la exactitud necesaria.
 
@@ -64,3 +65,26 @@ from tflite_model_maker.config import QuantizationConfig
 from tflite_model_maker.image_classifier import DataLoader
 import matplotlib.pyplot as plt
 ```
+
+## Implementación
+### 3.1 Creación del modelo en python  
+Primeramente debe existir una carpeta llamada "Images" que contenga dentro mas carpetas de razas de perros y cada una de estas carpetas debe contener varias imagenes .jpg.
+Lo recomendable para entrenar el modelo es aproximadamente 150 imágenes o más por **cada raza**
+Como se especifica en el readme principal del proyecto la base de imagenes utilizada para nuestro caso fue [Standford dog data set]( http://vision.stanford.edu/aditya86/ImageNetDogs/)
+```python
+data = DataLoader.from_folder("Images")
+train_data, test_data = data.split(0.9)
+```
+Luego se accede al metodo `create` de la libreria importada `tflite_model_maker.image_classifier` y se pasa como parametros el numero de *epochs* en nuestro caso lo entranamos con 69 epochs.
+```python
+model = image_classifier.create(train_data, epochs=69)
+```
+Finalmente se ejecuta el proceso con los parametros pasados y se especifiica que a este nivel se creara el archivo .tflite
+```python
+loss, accuracy = model.evaluate(test_data)
+model.export(export_dir='.')
+```
+Después de un lapso de tiempo considerable, tenemos como resultado en el folder actual nuestro archivo .tflite que será utilizado en el proyecto de la aplicación móvil 
+
+### 3.2 Utilización del modelo en aplicación móvil
+El resultado del archivo que se obtuvo en python, se copiará dentro de una carpeta del proyecto de la aplicación de Android, dentro de la carpeta `main` del proyecto 
