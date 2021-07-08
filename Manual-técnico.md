@@ -37,3 +37,30 @@ Se espera que TensorFlow Lite incluya inferencia de alto rendimiento en disposit
 Para entrenar un modelo de TensorFlow así como también TensorFlow lite, se necesita el uso de poder computacional más alla del que nos puede ofrecer un CPU, se necesita de una unidad de procesamiento gráfico o GPU abreviado. Afortunadamente en el equipo se tiene dos tarjetas de video NVIDIA® 1660 Super y RTX 3070 que trabajaron en paralelo para producir el modelo después de unas cuantas horas
 Actualmente se admiten los siguientes dispositivos habilitados para GPU:
 Tarjeta GPU NVIDIA® con arquitecturas CUDA® 3.5, 5.0, 6.0, 7.0, 7.5, 8.0 y versiones posteriores. [Lista Gpus compatibles](https://developer.nvidia.com/cuda-gpus)
+### 2.2 Requisitos de Software
+Se debe instalar el siguiente software NVIDIA® en el sistema:
+Controladores de GPU de NVIDIA®: 
+* [CUDA® 11.0 requiere la versión 450.x o posterior. ](https://www.nvidia.com/drivers) 
+* [Kit de herramientas CUDA®:](https://developer.nvidia.com/cuda-toolkit-archive) TensorFlow es compatible con CUDA® 11 (TensorFlow >= 2.4.0)  
+* [CUPTI](http://docs.nvidia.com/cuda/cupti/) incluye el kit de herramientas CUDA®.  
+* [SDK de cuDNN](https://developer.nvidia.com/cudnn) 8.0.4 (versiones de cuDNN).  
+* (Opcional) [Tensor RT](https://docs.nvidia.com/deeplearning/sdk/tensorrt-install-guide/index.html) para mejorar la latencia y la capacidad de procesamiento para la inferencia en algunos modelos.  
+### 2.3 Librerias de python
+Se utlizó Windows 10 y se hizo uso del manejador de paquetes _**pip**_, instalándose las siguientes dependencias:
+`pip install tflite-model-maker`
+`pip install numpy`
+`pip install tensorflow`
+`pip install matplotlib`
+### 2.4 Dependencias en el archivo _.py_  
+En la cabecera del proyecto se necesitan las siguientes dependencias
+```python
+import os
+import numpy as np
+from tensorflow.python.client import device_lib 
+from tflite_model_maker import model_spec
+from tflite_model_maker import image_classifier
+from tflite_model_maker.config import ExportFormat
+from tflite_model_maker.config import QuantizationConfig
+from tflite_model_maker.image_classifier import DataLoader
+import matplotlib.pyplot as plt
+```
